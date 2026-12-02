@@ -39,10 +39,10 @@ Mascotas personalizadas en formato **`.codex-pet`** para el IDE Orca (y cualquie
 | ![Tostada 418](docs/previews/tostada-418.gif) | ![Lince Linter](docs/previews/lince-linter.gif) | ![Fantasmita 404](docs/previews/fantasmita-404.gif) |
 | Tostada que espera asomada a la tostadora y se quema cuando algo falla. | Lince revisor con boli rojo: check verde en las reviews, hoja llena de tachones si falla. | Fantasma que busca páginas perdidas con su lupa y se desintegra en píxeles si algo falla. |
 
-| Magnífico |
-|:---:|
-| ![Magnífico](docs/previews/magnifico.gif) |
-| La M de Magnific: amplía con su lupa cuando trabaja y se emborrona en baja resolución si algo falla. |
+| Magnífico | Cal | Cal Toon |
+|:---:|:---:|:---:|
+| ![Magnífico](docs/previews/magnifico.gif) | ![Cal](docs/previews/cal.gif) | ![Cal Toon](docs/previews/cal-toon.gif) |
+| La M de Magnific: amplía con su lupa cuando trabaja y se emborrona en baja resolución si algo falla. | El robot chef de ScanCal, montado con su arte original: ojos del visor y luz de estado cambian con cada momento. | Cal redibujado en versión ilustrada: portátil, portapapeles con el OK y sartén quemada cuando algo falla. |
 
 ## Instalación en Orca
 
@@ -115,6 +115,9 @@ python -m venv .venv && .venv/bin/pip install pillow
 # Mascotas HD a partir de sus poses ilustradas (generators/hd/<mascota>/)
 .venv/bin/python generators/build_hd.py generators/hd/capi pets/capi.codex-pet /tmp/capi.png
 
+# Poses de Cal a partir de las capas de su rig (necesita el repo de ScanCal)
+.venv/bin/python generators/cal_poses.py <scancal-app>/assets/mascot generators/hd/cal/poses
+
 # Vistas previas del README
 .venv/bin/python generators/preview.py pets/capi.codex-pet docs/previews/capi
 ```
@@ -139,7 +142,7 @@ python -m venv .venv && .venv/bin/pip install pillow
    - `steam` es opcional: dibuja vapor en esa posición de la rejilla de efectos (un píxel de efecto equivale a 4 px). Sirve para una taza de café.
    - `jump_tilt` es opcional: inclina la pose de salto, por ejemplo para hacer un caballito.
    - `outline` es opcional: un color (p. ej. `"#d8d8e0"`) para dibujar un contorno de 2 px alrededor del personaje. Sirve para que uno muy oscuro se vea en temas oscuros, como Magnífico.
-3. Ejecuta `build_hd.py`. Recorta el fondo, escala todas las poses por igual, las anima (rebote, respiración, temblores y saltos) y añade efectos en pixel art: bits, bocadillos, ✅, "!", humo, estrellas y corazones.
+3. Ejecuta `build_hd.py`. Recorta el fondo (si la pose ya trae transparencia, la usa tal cual), escala todas las poses por igual, las anima (rebote, respiración, temblores y saltos) y añade efectos en pixel art: bits, bocadillos, ✅, "!", humo, estrellas y corazones.
 
 ## Licencia
 

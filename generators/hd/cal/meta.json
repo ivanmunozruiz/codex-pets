@@ -1,0 +1,5 @@
+{
+  "id": "cal",
+  "displayName": "Cal",
+  "description": "Cal, el robot chef de ScanCal. Los ojos del visor y la luz de estado cambian con cada momento: se concentra mientras trabaja, pone ojos felices en las reviews y ve X con la luz en rojo cuando algo falla."
+}

@@ -3,7 +3,8 @@
 Uso: python generators/build_hd.py generators/hd/<mascota> pets/<mascota>.codex-pet [preview.png]
 
 La carpeta de la mascota contiene meta.json (id, displayName, description y opciones)
-y poses/{idle,working,review,wave,failed,waiting,jump,walk}.png sobre fondo blanco liso.
+y poses/{idle,working,review,wave,failed,waiting,jump,walk}.png sobre fondo blanco liso
+(o con fondo transparente, que se usa tal cual).
 """
 import json, math, os, sys
 from collections import deque
@@ -19,6 +20,8 @@ POSES = {}
 
 def cutout(path):
     im = Image.open(path).convert("RGBA")
+    if im.getchannel("A").getextrema()[0] < 255:  # ya trae transparencia: no recortar el blanco (p.ej. Cal es marfil)
+        return im.crop(im.getbbox())
     w, h = im.size
     px = im.load()
     seen = bytearray(w * h)
